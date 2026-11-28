@@ -2,6 +2,8 @@
 
 [日本語](README.ja.md) · [Privacy and security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
+**Getting started: [step-by-step Windows installation guide (Japanese)](docs/INSTALL.ja.md).**
+
 Turn recorded lessons or transcripts into editable, illustrated PowerPoint handouts.
 Built from a vocational machining instructor's classroom workflow, with the goal of helping educators and people passing on manufacturing skills.
 

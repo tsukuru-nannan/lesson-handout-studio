@@ -289,21 +289,9 @@ def stamp(t):
     return f"{t//3600:02}:{t//60%60:02}:{t%60:02}"
 
 def runtime():
-    root=os.environ.get("LESSON_RUNTIME")
-    if not root:
-        # WindowsApps directory enumeration may be restricted. Use the registered package.
-        cp=subprocess.run(["powershell","-NoProfile","-Command","(Get-AppxPackage OpenAI.CodexPrimaryRuntime* | Sort-Object Version -Descending | Select-Object -First 1).InstallLocation"],capture_output=True,text=True,errors="replace")
-        root=cp.stdout.strip()
-    roots=[Path(root)/"dependencies" if root else Path("__missing__")]
-    try:
-        roots.extend(sorted(Path("C:/Program Files/WindowsApps").glob("OpenAI.CodexPrimaryRuntime*/dependencies"),reverse=True))
-    except OSError:
-        pass
-    for r in roots:
-        node=r/"node/bin/node.exe"
-        lib=r/"node/node_modules/@oai/artifact-tool/dist/artifact_tool.mjs"
-        if node.is_file() and lib.is_file(): return node,lib
-    raise ValueError("CodexのPowerPoint出力用ランタイムが見つかりません。起動ガイドを参照してください。")
+    from runtime_paths import resolve
+    return resolve()
+
 
 def export(p,s,final,*,automatic=False,report=lambda value:None):
     if not s.get("ready"): raise ValueError("本文の作成を完了してください。")

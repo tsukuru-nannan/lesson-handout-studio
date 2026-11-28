@@ -26,7 +26,7 @@ Whisper and ffmpeg are required for audio input only. Existing transcript upload
 
 ## Setup for technical testers
 
-1. Use Windows 11 with Python 3.11+ (the original development PC used Python 3.14; fresh installs remain to be tested).
+1. Use Windows 11 with Python 3.11+ (the original development PC used Python 3.14; see the isolated-environment validation below).
 2. Ensure the required Codex CLI/login and Primary Runtime are already available through your own installation. If unavailable, this preview cannot export PPTX; do not download runtime binaries from untrusted sources.
 3. In this folder, create an isolated environment:
 
@@ -51,7 +51,7 @@ AI diagrams can have incorrect axes, contact relationships, directions or toolin
 
 ## Current limitations and roadmap
 
-- Fresh-machine end-to-end installation and broader Windows compatibility need testing.
+- Independent-PC installation and broader Windows compatibility still need testing.
 - Replace the bundled-runtime dependency with a documented, independently installable export backend.
 - Stabilize the image-generation provider interface and dependency versions.
 - Add English UI and multilingual content validation, then additional languages.
@@ -60,3 +60,18 @@ AI diagrams can have incorrect axes, contact relationships, directions or toolin
 ## License
 
 Original application code in this repository: [MIT](LICENSE), copyright 2026 tsukuru-nannan. Dependencies and external services retain their own terms. No recordings, real lesson decks, credentials, model weights, proprietary fonts or runtime binaries are included. See [third-party notes](THIRD_PARTY.md).
+
+## Runtime discovery troubleshooting
+
+Windows can deny access to package registration or directory enumeration even when the runtime is installed. Ask your Codex environment to locate its installed workspace dependency runtime. Pass that actual package folder or its `dependencies` directory to:
+
+```powershell
+.\.venv\Scripts\python.exe configure_runtime.py "PATH_TO_INSTALLED_RUNTIME"
+.\.venv\Scripts\python.exe doctor.py
+```
+
+This validates the location and saves `runtime.local.json` (Git-ignored); it does not install or redistribute a runtime. `LESSON_RUNTIME` takes priority if set. Update the local configuration if a Codex update moves the runtime. The doctor tests executable startup, Python imports and login status without making AI calls; image access and a full export still require testing.
+
+## Validation status
+
+A fresh virtual environment on the original Windows PC completed an actual SRT → AI image → 5-slide PPTX test on 2026-11-28. This is not yet a second-PC test. See [validation and reproduction steps](docs/VALIDATION.md).

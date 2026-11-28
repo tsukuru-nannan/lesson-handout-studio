@@ -1,0 +1,27 @@
+name: Independent Windows install
+on:
+  push:
+    paths:
+      - 'app/**'
+      - 'tools/**'
+      - 'tests/**'
+      - 'requirements.txt'
+      - '.github/workflows/windows-install.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Create isolated Python environment
+        run: python -m venv .venv
+      - name: Install published requirements
+        run: ./.venv/Scripts/python.exe -m pip install -r requirements.txt
+      - name: Test UI, SRT ingestion, and HTTP startup (no AI calls)
+        run: ./.venv/Scripts/python.exe tools/check_windows_install.py

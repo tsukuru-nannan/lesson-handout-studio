@@ -38,3 +38,13 @@ The test uses `tests/fixtures/lines.srt`, creates data outside the repository, a
 ## Still untested
 
 A second PC, audio/Whisper end-to-end, every PPTX edit mode, other Codex account types and runtime versions, non-Japanese output, and independent installation without Codex Primary Runtime.
+
+## Independent Windows installation test — 2026-11-28
+
+A separate GitHub-hosted `windows-latest` virtual machine checked out the public repository, installed Python 3.12, created a fresh virtual environment and installed `requirements.txt`.
+
+Passed: requirements installation; Streamlit lesson screen; PPTX edit/upload screen; synthetic SRT ingestion; actual loopback HTTP server health check.
+
+[Successful run](https://github.com/tsukuru-nannan/lesson-handout-studio/actions/runs/46130208076)
+
+This verifies a second Windows environment, **not a second physical Windows 11 PC with Codex**. The test deliberately makes no AI calls and contains no credentials. Codex login, image generation, PPTX output, the launcher runtime gate and Whisper audio recognition were not validated on this runner. A full run on another user's Codex-equipped PC remains outstanding. The previously documented full AI/PPTX test was on the original PC in an isolated Python environment.
